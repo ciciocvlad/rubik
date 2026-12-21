@@ -299,29 +299,29 @@ vector<function<Cube(const Cube&)>> get_rotations_until_no_white(Cube cube, cons
   return functions;
 }
 
-vector<function<Cube(const Cube&)>> get_rotations(const Cube& cube, const Position* const position, const vector<function<Cube(const Cube&)>>& functions) {
-  const vector<function<Cube(const Cube&)>> rotations = get_rotations_until_no_white(cube, position);
+vector<function<Cube(const Cube&)>> get_rotations(const Cube& cube, const Position& position, const vector<function<Cube(const Cube&)>>& functions) {
+  vector<function<Cube(const Cube&)>> rotations = get_rotations_until_no_white(cube, position);
   rotations.insert(rotations.end(), functions.begin(), functions.end());
   return rotations;
 }
 
-vector<function<Cube(const Cube&)>> get_sequence(const Cube& cube, const Position* const position) {
-  if (*position == Position(0, 0, 1))
+vector<function<Cube(const Cube&)>> get_sequence(const Cube& cube, const Position& position) {
+  if (position == Position(0, 0, 1))
     return get_rotations(cube, Position(5, 2, 1), vector<function<Cube(const Cube&)>>{b_clockwise, b_clockwise});
-  if (*position == Position(0, 1, 0))
+  if (position == Position(0, 1, 0))
     return get_rotations(cube, Position(5, 1, 0), vector<function<Cube(const Cube&)>>{l_clockwise, l_clockwise});
-  if (*position == Position(0, 2, 1))
+  if (position == Position(0, 2, 1))
     return get_rotations(cube, Position(5, 0, 1), vector<function<Cube(const Cube&)>>{f_clockwise, f_clockwise});
-  if (*position == Position(0, 1, 2))
+  if (position == Position(0, 1, 2))
     return get_rotations(cube, Position(5, 1, 2), vector<function<Cube(const Cube&)>>{r_clockwise, r_clockwise});
 
-  if (*position == Position(1, 0, 1))
+  if (position == Position(1, 0, 1))
     return get_rotations(cube, Position(5, 0, 1), vector<function<Cube(const Cube&)>>{l_clockwise, f_counterclockwise});
-  if (*position == Position(1, 1, 0))
+  if (position == Position(1, 1, 0))
     return get_rotations(cube, Position(5, 2, 1), vector<function<Cube(const Cube&)>>{b_clockwise});
-  if (*position == Position(1, 1, 2))
+  if (position == Position(1, 1, 2))
     return get_rotations(cube, Position(5, 0, 1), vector<function<Cube(const Cube&)>>{f_clockwise});
-  if (*position == Position(1, 2, 1))
+  if (position == Position(1, 2, 1))
     return get_rotations(cube, Position(5, 2, 1), vector<function<Cube(const Cube&)>>{l_clockwise, b_clockwise});
 
   return vector<function<Cube(const Cube&)>>();
@@ -333,7 +333,7 @@ Cube get_daisy(Cube cube) {
   do {
     white = find_white(cube);
 
-    for (const auto& func : get_sequence(cube, white))
+    for (const auto& func : get_sequence(cube, *white))
       cube = func(cube);
   } while (white != nullptr);
 
